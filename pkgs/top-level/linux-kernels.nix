@@ -92,14 +92,6 @@ in
           ];
         };
 
-        linux_7_2 = callPackage ../os-specific/linux/kernel/mainline.nix {
-          branch = "7.2";
-          kernelPatches = [
-            kernelPatches.bridge_stp_helper
-            kernelPatches.request_key_helper
-          ];
-        };
-
         linux_7_3 = callPackage ../os-specific/linux/kernel/mainline.nix {
           branch = "7.3";
           kernelPatches = [
@@ -177,6 +169,7 @@ in
         linux_6_19 = throw "linux 6.19 was removed because it has reached its end of life upstream";
         linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream";
         linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream";
+        linux_7_2 = throw "linux 7.2 was removed because it has reached its end of life upstream";
 
         linux_5_10_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
         linux_5_15_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
@@ -304,6 +297,8 @@ in
 
         apfs = callPackage ../os-specific/linux/apfs { };
 
+        aws-neuronx = callPackage ../os-specific/linux/aws-neuronx { };
+
         ax99100 = callPackage ../os-specific/linux/ax99100 { };
 
         batman_adv = callPackage ../os-specific/linux/batman-adv { };
@@ -341,6 +336,8 @@ in
           withNonBTF = true;
           inherit kernel;
         };
+
+        efa = callPackage ../os-specific/linux/efa { };
 
         ethercat = callPackage pkgs.ethercat.kernelModule { };
 
@@ -405,8 +402,6 @@ in
         broadcom_sta = callPackage ../os-specific/linux/broadcom-sta { };
 
         tbs = callPackage ../os-specific/linux/tbs { };
-
-        mbp2018-bridge-drv = callPackage ../os-specific/linux/mbp-modules/mbp2018-bridge-drv { };
 
         nct6687d = callPackage ../os-specific/linux/nct6687d { };
 
@@ -649,6 +644,7 @@ in
         deepin-anything-module = throw "the Deepin desktop environment and associated tools have been removed from nixpkgs due to lack of maintenance";
         exfat-nofuse = throw "exfat-nofuse has been removed, all kernels > 5.8 come with built-in exfat support"; # added 2025-10-07
         hid-nintendo = throw "hid-nintendo was added in mainline kernel version 5.16"; # Added 2023-07-30
+        mbp2018-bridge-drv = throw "linuxPackages.mbp2018-bridge-drv was removed because it had been broken for years."; # Added 2026-11-26
         sch_cake = throw "sch_cake was added in mainline kernel version 4.19"; # Added 2023-06-14
         rtl8723bs = throw "rtl8723bs was added in mainline kernel version 4.12"; # Added 2023-06-14
         vm-tools = self.mm-tools;
@@ -676,7 +672,6 @@ in
     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
     linux_6_18 = recurseIntoAttrs (packagesFor kernels.linux_6_18);
-    linux_7_2 = recurseIntoAttrs (packagesFor kernels.linux_7_2);
     linux_7_3 = recurseIntoAttrs (packagesFor kernels.linux_7_3);
   }
   // lib.optionalAttrs config.allowAliases {
@@ -693,6 +688,7 @@ in
     linux_6_19 = throw "linux 6.19 was removed because it reached its end of life upstream"; # Added 2026-04-23
     linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream"; # Added 2026-06-27
     linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream"; # Added 2026-09-02
+    linux_7_2 = throw "linux 7.2 was removed because it has reached its end of life upstream";
   };
 
   rpiPackages = {

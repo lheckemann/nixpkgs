@@ -10,9 +10,13 @@
   branding ? null,
   requireSigning ? true,
   allowAddonSideload ? false,
-  src,
+  src ? null,
+  srcs ? null,
+  sourceRoot ? null,
   unpackPhase ? null,
+  dontMakeSourcesWritable ? null,
   extraPatches ? [ ],
+  extraPostUnpack ? null,
   extraPostPatch ? "",
   extraNativeBuildInputs ? [ ],
   extraConfigureFlags ? [ ],
@@ -88,7 +92,7 @@ in
   libwebp,
   nasm,
   nspr,
-  nss_esr,
+  nss_esr_3_125,
   nss_latest,
   onnxruntime,
   pango,
@@ -302,7 +306,15 @@ buildStdenv.mkDerivation {
   pname = "${pname}-unwrapped";
   version = packageVersion;
 
-  inherit src unpackPhase;
+  inherit
+    unpackPhase
+    src
+    srcs
+    dontMakeSourcesWritable
+    sourceRoot
+    ;
+
+  postUnpack = extraPostUnpack;
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -603,7 +615,7 @@ buildStdenv.mkDerivation {
       pixman
       xorgproto
       zlib
-      (if (lib.versionAtLeast version "144") then nss_latest else nss_esr)
+      (if (lib.versionAtLeast version "154") then nss_latest else nss_esr_3_125)
     ]
     ++ lib.optional alsaSupport alsa-lib
     ++ lib.optional jackSupport libjack2
